@@ -1,0 +1,37 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Доска ремонта</title>
+  <style>
+    body { font: 1rem/1.5 system-ui, sans-serif; max-width: 46rem; margin: auto; padding: 1rem; }
+    form, li { margin-block: 0.75rem; }
+    input, select, button { font: inherit; margin: 0.2rem; }
+    li { padding: .5rem; border-bottom: 1px solid #c5c5c5; }
+    .ticket-title { font-weight: 700; }
+  </style>
+</head>
+<body>
+  <main>
+    <h1>Доска заявок на ремонт</h1>
+    <p>Учебная доска. Используйте выдуманные заявки без персональных данных.</p>
+    <form id="create">
+      <label>Новая заявка <input name="title" required maxlength="100"></label>
+      <button>Создать</button>
+    </form>
+    <label>Поиск <input id="query" type="search"></label>
+    <label>Статус
+      <select id="filter">
+        <option value="">Все</option><option value="new">Новая</option>
+        <option value="in_progress">В работе</option><option value="done">Готова</option>
+      </select>
+    </label>
+    <button id="refresh" type="button">Обновить список</button>
+    <p id="status" role="status"></p>
+    <p id="action-error" role="alert"></p>
+    <ul id="tickets"></ul>
+  </main>
+  <script type="module" src="/app.mjs"></script>
+</body>
+</html>
